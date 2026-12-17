@@ -14,7 +14,7 @@
     "db:seed:users": "tsx src/db/seed/users.ts"
   },
   "keywords": [],
-  "author": "",
+  "author": "Jason Ababat",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.3",
