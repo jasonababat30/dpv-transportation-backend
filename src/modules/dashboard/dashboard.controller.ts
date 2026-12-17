@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { sql } from "drizzle-orm";
+import { sql, eq } from "drizzle-orm";
 import db from "@/db";
 import { tripsTable } from "@/db/schema";
 
@@ -34,6 +34,17 @@ export async function getDashboard(_req: Request, res: Response) {
 
     const revenue = Number(result.totalRevenue);
     const expenses = Number(result.operatingExpenses);
+    const routeRevenue = await db
+      .select({
+        route: tripsTable.route,
+        revenue: sql<string>`
+          COALESCE(SUM(${tripsTable.revenue}), 0)
+        `,
+      })
+      .from(tripsTable)
+      .where(eq(tripsTable.status, "completed"))
+      .groupBy(tripsTable.route)
+      .orderBy(tripsTable.route);
 
     res.status(200).json({
       status: "success",
@@ -43,6 +54,10 @@ export async function getDashboard(_req: Request, res: Response) {
         totalRevenue: revenue,
         operatingExpenses: expenses,
         totalProfit: revenue - expenses,
+        revenueByRoute: routeRevenue.map((item) => ({
+          route: item.route,
+          revenue: Number(item.revenue),
+        })),
       },
     });
   } catch (error) {
