@@ -9,6 +9,7 @@ import {
   numeric,
   timestamp,
   check,
+  unique
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
@@ -70,9 +71,35 @@ export const tripsTable = pgTable(
 export type Trips = typeof tripsTable.$inferSelect;
 export type InsertTrip = typeof tripsTable.$inferInsert;
 
+export const userRoleEnum = pgEnum("user_role", [
+  "admin",
+  "viewer",
+]);
+
+export const usersTable = pgTable(
+  "users",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    email: varchar("email", { length: 255 }).notNull(),
+    passwordHash: varchar("password_hash", { length: 255 }).notNull(),
+    role: userRoleEnum("role").notNull().default("viewer"),
+    createdAt: timestamp("created_at", {
+      withTimezone: true,
+    }).notNull().defaultNow(),
+  },
+  (table) => [
+    unique("users_email_unique").on(table.email),
+  ],
+);
+
+export type Users = typeof usersTable.$inferSelect;
+export type InsertUser = typeof usersTable.$inferInsert;
+
 const schema = {
   tripStatusEnum,
-  tripsTable
+  tripsTable,
+  userRoleEnum,
+  usersTable,
 };
 
 export default schema;
