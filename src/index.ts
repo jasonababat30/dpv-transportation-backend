@@ -1,22 +1,46 @@
 
 import "dotenv/config";
+import "@/utils/env-checker";
 import express from "express";
 import cors from "cors";
+import db from "@/db";
+import { sql } from "drizzle-orm";
 
 const app = express();
-const port = Number(process.env.PORT) || 4000;
+const port = Number(process.env.PORT);
+const frontendUrl = process.env.FRONTEND_URL;
 
 app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:3000",
+  origin: frontendUrl
 }));
 
 app.use(express.json());
 
-app.get("/api/health", (_req, res) => {
-  res.status(200).json({
-    status: "ok",
-    message: "DPV Transportation API is running",
-  });
+app.get("/api/health", async (_req, res) => {
+  try {
+    const result = await db.execute(
+      sql`SELECT current_database() AS database`
+    );
+
+    res
+      .status(200)
+      .json({
+        status: "success",
+        message: "Database connection successful",
+        data: {
+          database: result[0]?.database
+        }
+      });
+  } catch (error) {
+    console.error("❌ Database health check failed: ", error);
+
+    res
+      .status(500)
+      .json({
+        status: "error",
+        message: "Database connection failed",
+      })
+  }
 });
 
 app.listen(port, () => {
