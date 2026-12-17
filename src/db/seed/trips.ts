@@ -130,9 +130,6 @@ async function seed() {
         await db.insert(tripsTable).values(seedTrips);
 
         console.log(`✅ Successfully seeded ${seedTrips.length} trips.`);
-    } catch (error) {
-        console.error("❌ Failed to seed trips:", error);
-        process.exitCode = 1;
     } finally {
         await client.end();
     }
@@ -140,4 +137,7 @@ async function seed() {
 
 seed()
     .then(() => console.log("🎉 Done!"))
-    .catch(() => process.exit(1));
+    .catch((error) => {
+      console.error("❌ Failed to seed trips:", error);
+      process.exitCode = 1;
+    });
