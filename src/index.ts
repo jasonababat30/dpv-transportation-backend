@@ -5,6 +5,7 @@ import express from "express";
 import cors from "cors";
 import db from "@/db";
 import { sql } from "drizzle-orm";
+import tripsRouter from "@/modules/trips/trips.routes";
 
 const app = express();
 const port = Number(process.env.PORT);
@@ -42,6 +43,9 @@ app.get("/api/health", async (_req, res) => {
       })
   }
 });
+
+/* ROUTES */
+app.use("/api/trips", tripsRouter);
 
 app.listen(port, () => {
   console.log(`⭐ API running at port ${port}`);
