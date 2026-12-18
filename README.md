@@ -230,15 +230,19 @@ Automated tests are not currently configured. The `npm test` script remains a pl
 
 ## AI Assistance Disclosure
 
-AI tools were used as development assistance during the assessment for tasks such as implementation guidance, debugging, validation review, and documentation.
+**AI tools used:** OpenAI and Claude (Anthropic).
 
-All generated suggestions were reviewed and tested against the application.
+Both AI tools were used as development assistants during the assessment. They provided technical guidance, implementation suggestions, debugging assistance, input-validation review, and documentation support.
+
+AI-generated suggestions were reviewed and tested against the application before being adopted. The tools assisted the development process but did not replace the need to understand, verify, and test the implementation.
 
 ### Example of an AI-Assisted Issue and Fix
 
-During frontend development, initializing a date field with `new Date()` caused a hydration mismatch between server-rendered and client-rendered output. The issue was addressed by initializing the field with an empty value and setting the date after the component mounted.
+During frontend development, initializing a date field with `new Date()` caused a React hydration mismatch between server-rendered and client-rendered output.
 
-This section should reflect the actual AI interaction and debugging process used during development.
+The issue was resolved by initializing the field with an empty value and setting the date after the component mounted. This prevented the initial server-rendered output from conflicting with the browser-rendered output.
+
+The application was manually tested to verify the fix and confirm that the affected functionality worked as expected.
 
 ## Project Notes
 
